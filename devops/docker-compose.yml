@@ -337,6 +337,381 @@ services:
       - tigerex-network
     restart: unless-stopped
 
+  # Additional Trading Services
+  derivatives-engine:
+    build:
+      context: ../backend/derivatives-engine
+      dockerfile: Dockerfile
+    container_name: tigerex-derivatives
+    ports:
+      - '8094:8094'
+    environment:
+      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD:-tigerex_password}@postgres:5432/tigerex
+      - REDIS_URL=redis://:${REDIS_PASSWORD:-tigerex_redis}@redis:6379
+      - KAFKA_BROKERS=kafka:9092
+    depends_on:
+      - postgres
+      - redis
+      - kafka
+    networks:
+      - tigerex-network
+    restart: unless-stopped
+
+  options-trading:
+    build:
+      context: ../backend/options-trading
+      dockerfile: Dockerfile
+    container_name: tigerex-options
+    ports:
+      - '8095:8095'
+    environment:
+      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD:-tigerex_password}@postgres:5432/tigerex
+      - REDIS_URL=redis://:${REDIS_PASSWORD:-tigerex_redis}@redis:6379
+      - KAFKA_BROKERS=kafka:9092
+    depends_on:
+      - postgres
+      - redis
+      - kafka
+    networks:
+      - tigerex-network
+    restart: unless-stopped
+
+  alpha-market-trading:
+    build:
+      context: ../backend/alpha-market-trading
+      dockerfile: Dockerfile
+    container_name: tigerex-alpha-market
+    ports:
+      - '8096:8096'
+    environment:
+      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD:-tigerex_password}@postgres:5432/tigerex
+      - REDIS_URL=redis://:${REDIS_PASSWORD:-tigerex_redis}@redis:6379
+      - KAFKA_BROKERS=kafka:9092
+    depends_on:
+      - postgres
+      - redis
+      - kafka
+    networks:
+      - tigerex-network
+    restart: unless-stopped
+
+  # P2P and Social Trading
+  p2p-trading:
+    build:
+      context: ../backend/p2p-trading
+      dockerfile: Dockerfile
+    container_name: tigerex-p2p-trading
+    ports:
+      - '8097:8097'
+    environment:
+      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD:-tigerex_password}@postgres:5432/tigerex
+      - REDIS_URL=redis://:${REDIS_PASSWORD:-tigerex_redis}@redis:6379
+      - KAFKA_BROKERS=kafka:9092
+    depends_on:
+      - postgres
+      - redis
+      - kafka
+    networks:
+      - tigerex-network
+    restart: unless-stopped
+
+  p2p-admin:
+    build:
+      context: ../backend/p2p-admin
+      dockerfile: Dockerfile
+    container_name: tigerex-p2p-admin
+    ports:
+      - '8098:8098'
+    environment:
+      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD:-tigerex_password}@postgres:5432/tigerex
+      - REDIS_URL=redis://:${REDIS_PASSWORD:-tigerex_redis}@redis:6379
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - tigerex-network
+    restart: unless-stopped
+
+  copy-trading:
+    build:
+      context: ../backend/copy-trading
+      dockerfile: Dockerfile
+    container_name: tigerex-copy-trading
+    ports:
+      - '8099:8099'
+    environment:
+      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD:-tigerex_password}@postgres:5432/tigerex
+      - REDIS_URL=redis://:${REDIS_PASSWORD:-tigerex_redis}@redis:6379
+      - KAFKA_BROKERS=kafka:9092
+    depends_on:
+      - postgres
+      - redis
+      - kafka
+    networks:
+      - tigerex-network
+    restart: unless-stopped
+
+  # Blockchain and DeFi Services
+  web3-integration:
+    build:
+      context: ../backend/web3-integration
+      dockerfile: Dockerfile
+    container_name: tigerex-web3
+    ports:
+      - '8100:8100'
+    environment:
+      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD:-tigerex_password}@postgres:5432/tigerex
+      - REDIS_URL=redis://:${REDIS_PASSWORD:-tigerex_redis}@redis:6379
+      - ETHEREUM_RPC=${ETHEREUM_RPC}
+      - BSC_RPC=${BSC_RPC}
+      - POLYGON_RPC=${POLYGON_RPC}
+      - SOLANA_RPC=${SOLANA_RPC}
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - tigerex-network
+    restart: unless-stopped
+
+  dex-integration:
+    build:
+      context: ../backend/dex-integration
+      dockerfile: Dockerfile
+    container_name: tigerex-dex
+    ports:
+      - '8101:8101'
+    environment:
+      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD:-tigerex_password}@postgres:5432/tigerex
+      - REDIS_URL=redis://:${REDIS_PASSWORD:-tigerex_redis}@redis:6379
+      - KAFKA_BROKERS=kafka:9092
+    depends_on:
+      - postgres
+      - redis
+      - kafka
+    networks:
+      - tigerex-network
+    restart: unless-stopped
+
+  liquidity-aggregator:
+    build:
+      context: ../backend/liquidity-aggregator
+      dockerfile: Dockerfile
+    container_name: tigerex-liquidity
+    ports:
+      - '8102:8102'
+    environment:
+      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD:-tigerex_password}@postgres:5432/tigerex
+      - REDIS_URL=redis://:${REDIS_PASSWORD:-tigerex_redis}@redis:6379
+      - KAFKA_BROKERS=kafka:9092
+    depends_on:
+      - postgres
+      - redis
+      - kafka
+    networks:
+      - tigerex-network
+    restart: unless-stopped
+
+  # NFT and Gaming
+  nft-marketplace:
+    build:
+      context: ../backend/nft-marketplace
+      dockerfile: Dockerfile
+    container_name: tigerex-nft
+    ports:
+      - '8103:8103'
+    environment:
+      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD:-tigerex_password}@postgres:5432/tigerex
+      - REDIS_URL=redis://:${REDIS_PASSWORD:-tigerex_redis}@redis:6379
+      - IPFS_URL=${IPFS_URL:-https://ipfs.infura.io:5001}
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - tigerex-network
+    restart: unless-stopped
+
+  # Compliance and Security
+  compliance-engine:
+    build:
+      context: ../backend/compliance-engine
+      dockerfile: Dockerfile
+    container_name: tigerex-compliance
+    ports:
+      - '8104:8104'
+    environment:
+      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD:-tigerex_password}@postgres:5432/tigerex
+      - REDIS_URL=redis://:${REDIS_PASSWORD:-tigerex_redis}@redis:6379
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - tigerex-network
+    restart: unless-stopped
+
+  # Token and Coin Services
+  token-listing-service:
+    build:
+      context: ../backend/token-listing-service
+      dockerfile: Dockerfile
+    container_name: tigerex-token-listing
+    ports:
+      - '8105:8105'
+    environment:
+      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD:-tigerex_password}@postgres:5432/tigerex
+      - REDIS_URL=redis://:${REDIS_PASSWORD:-tigerex_redis}@redis:6379
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - tigerex-network
+    restart: unless-stopped
+
+  popular-coins-service:
+    build:
+      context: ../backend/popular-coins-service
+      dockerfile: Dockerfile
+    container_name: tigerex-popular-coins
+    ports:
+      - '8106:8106'
+    environment:
+      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD:-tigerex_password}@postgres:5432/tigerex
+      - REDIS_URL=redis://:${REDIS_PASSWORD:-tigerex_redis}@redis:6379
+      - COINGECKO_API_KEY=${COINGECKO_API_KEY}
+      - COINMARKETCAP_API_KEY=${COINMARKETCAP_API_KEY}
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - tigerex-network
+    restart: unless-stopped
+
+  # Institutional Services
+  institutional-services:
+    build:
+      context: ../backend/institutional-services
+      dockerfile: Dockerfile
+    container_name: tigerex-institutional
+    ports:
+      - '8107:8107'
+    environment:
+      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD:-tigerex_password}@postgres:5432/tigerex
+      - REDIS_URL=redis://:${REDIS_PASSWORD:-tigerex_redis}@redis:6379
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - tigerex-network
+    restart: unless-stopped
+
+  # White Label and Advanced Systems
+  white-label-system:
+    build:
+      context: ../backend/white-label-system
+      dockerfile: Dockerfile
+    container_name: tigerex-white-label
+    ports:
+      - '8108:8108'
+    environment:
+      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD:-tigerex_password}@postgres:5432/tigerex
+      - REDIS_URL=redis://:${REDIS_PASSWORD:-tigerex_redis}@redis:6379
+      - DOCKER_HOST=unix:///var/run/docker.sock
+      - KUBERNETES_CONFIG_PATH=/app/kubeconfig
+    depends_on:
+      - postgres
+      - redis
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./kubeconfig:/app/kubeconfig:ro
+    networks:
+      - tigerex-network
+    restart: unless-stopped
+
+  advanced-wallet-system:
+    build:
+      context: ../backend/advanced-wallet-system
+      dockerfile: Dockerfile
+    container_name: tigerex-advanced-wallet
+    ports:
+      - '8109:8109'
+    environment:
+      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD:-tigerex_password}@postgres:5432/tigerex
+      - REDIS_URL=redis://:${REDIS_PASSWORD:-tigerex_redis}@redis:6379
+      - ENCRYPTION_KEY=${WALLET_ENCRYPTION_KEY:-your-wallet-encryption-key}
+      - HSM_CONFIG=${HSM_CONFIG}
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - tigerex-network
+    restart: unless-stopped
+
+  # Block Explorer Service
+  block-explorer:
+    build:
+      context: ../backend/block-explorer
+      dockerfile: Dockerfile
+    container_name: tigerex-block-explorer
+    ports:
+      - '8110:8110'
+    environment:
+      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD:-tigerex_password}@postgres:5432/tigerex
+      - REDIS_URL=redis://:${REDIS_PASSWORD:-tigerex_redis}@redis:6379
+      - DOCKER_HOST=unix:///var/run/docker.sock
+      - KUBERNETES_CONFIG_PATH=/app/kubeconfig
+      - BASE_DOMAIN=${BASE_DOMAIN:-tigerex.com}
+    depends_on:
+      - postgres
+      - redis
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./kubeconfig:/app/kubeconfig:ro
+      - ./block-explorer/templates:/app/templates
+      - ./block-explorer/builds:/app/builds
+    networks:
+      - tigerex-network
+    restart: unless-stopped
+
+  # Payment and Banking
+  payment-gateway:
+    build:
+      context: ../backend/payment-gateway
+      dockerfile: Dockerfile
+    container_name: tigerex-payment
+    ports:
+      - '8111:8111'
+    environment:
+      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD:-tigerex_password}@postgres:5432/tigerex
+      - REDIS_URL=redis://:${REDIS_PASSWORD:-tigerex_redis}@redis:6379
+      - STRIPE_SECRET_KEY=${STRIPE_SECRET_KEY}
+      - PAYPAL_CLIENT_ID=${PAYPAL_CLIENT_ID}
+      - PAYPAL_CLIENT_SECRET=${PAYPAL_CLIENT_SECRET}
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - tigerex-network
+    restart: unless-stopped
+
+  # Lending and Borrowing
+  lending-borrowing:
+    build:
+      context: ../backend/lending-borrowing
+      dockerfile: Dockerfile
+    container_name: tigerex-lending
+    ports:
+      - '8112:8112'
+    environment:
+      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD:-tigerex_password}@postgres:5432/tigerex
+      - REDIS_URL=redis://:${REDIS_PASSWORD:-tigerex_redis}@redis:6379
+      - KAFKA_BROKERS=kafka:9092
+    depends_on:
+      - postgres
+      - redis
+      - kafka
+    networks:
+      - tigerex-network
+    restart: unless-stopped
+
   # Frontend Services
   frontend:
     build:
